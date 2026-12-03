@@ -1,0 +1,112 @@
+{
+  "title": "Suatu Saat Tiba - Story Mode 60fps",
+  "dur": 24.0,
+  "fps": 60,
+  "mode": "story",
+  "lang": "id",
+  "breadcrumb": ["src", "janji.rs", "fn untukmu"],
+  "typing_sfx": false,
+  "lines": [
+    {
+      "tokens": [["fn ", "kw"], ["bertahan", "fn"], ["() -> ", "punct"], ["Tenang", "type"], [" {", "punct"]],
+      "t0": 2.1,
+      "t1": 3.8,
+      "indent": 0
+    },
+    {
+      "tokens": "luka.tidak_selamanya(menetap);",
+      "t0": 3.9,
+      "t1": 5.6,
+      "indent": 1,
+      "wavy": ["luka"]
+    },
+    {
+      "tokens": "tapi(malam_ini).terasa(berat);",
+      "t0": 5.7,
+      "t1": 7.1,
+      "indent": 1,
+      "wavy": ["berat"]
+    }
+  ],
+  "badges": [
+    {
+      "line_idx": 2,
+      "at": 6.8,
+      "text": "thread"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title_card",
+      "at": 0.0,
+      "to": 2.0,
+      "meta": "00:00 // 60FPS",
+      "title": "SUATU SAAT",
+      "subtitle": "STORY MODE // CODE LYRIC",
+      "transition": "zoom"
+    },
+    {
+      "type": "code",
+      "at": 2.0,
+      "to": 7.5,
+      "slash_out": true
+    },
+    {
+      "type": "chat_bubble",
+      "at": 7.4,
+      "to": 10.6,
+      "time_label": "Malam Ini 23:14",
+      "transition": "whip",
+      "messages": [
+        {"side": "in", "text": "Aku cuma takut", "at": 7.7},
+        {"side": "out", "text": "kamu tersakiti lagi", "at": 8.6}
+      ]
+    },
+    {
+      "type": "doc_petals",
+      "at": 10.5,
+      "to": 13.8,
+      "text": "Seribu langkah sunyi demi menjaga hatimu.",
+      "highlight": "menjaga hatimu",
+      "particles": "petals",
+      "transition": "zoom"
+    },
+    {
+      "type": "stickman_scene",
+      "at": 13.7,
+      "to": 17.5,
+      "pose": "lying",
+      "icon": "broken_heart",
+      "rain": true,
+      "bg_text": "TERJATUH DALAM DIAM",
+      "eyebrow": "TAPI AKU TETAP",
+      "text": "mencoba untuk selalu ada",
+      "transition": "zoom"
+    },
+    {
+      "type": "widget_grid",
+      "at": 17.4,
+      "to": 20.6,
+      "main_text": "Andai kamu tahu",
+      "sub_text": "Pusat Kontrol • Janji",
+      "focus_title": "Fokus",
+      "focus_sub": "Hadir tanpa suara",
+      "slider_label": "bertahan",
+      "slider_from": 0.35,
+      "slider_to": 0.92,
+      "transition": "whip"
+    },
+    {
+      "type": "lockscreen",
+      "at": 20.5,
+      "to": 24.0,
+      "date_label": "Rabu, 31 Desember",
+      "time_label": "23:59",
+      "text": "Suatu saat tiba, kau kan mengerti.",
+      "pose": "sitting",
+      "song": "Suatu Saat Tiba",
+      "artist": "Code Lyric v2 • 60fps",
+      "transition": "fade"
+    }
+  ]
+}

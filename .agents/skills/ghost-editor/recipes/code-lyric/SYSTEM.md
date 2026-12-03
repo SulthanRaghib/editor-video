@@ -1,26 +1,29 @@
-# Code Lyric as a system
+# Code Lyric v2 as a system
 
-`house.json` holds the fixed look (palette, JetBrains Mono type scale, 3D camera angles, sound defaults). Every new reel keeps this exact grammar and replaces only the code lines, file/function breadcrumb, audio track, and beat timings.
+`house.json` holds the fixed tokens (dark IDE palette, `story_palette`, `JetBrains Mono` / `Inter` / `Playfair Display` type scale, **60 fps** continuous motion timings, 3D camera angles, sound defaults). Every reel keeps this exact grammar while letting the user pick **`lyrics` only** or **`story` (lyrics + meaning animations)**.
 
-## 1. Thesis
+## 1. Two Modes (`mode`)
 
-Everyday emotions, quotes, song lyrics, or life advice feel fresh and shareable when expressed as **syntax-highlighted code being written live** inside a macro-lensed 3D IDE. Every line reads as executable metaphor (`fn december() -> Pain`, `but(tonight).its_killing(me);`, `if mampu && !mendesak`).
+When a user asks for **Code Lyric**, always offer or check which mode fits:
+- **`mode: "lyrics"` (default if only `lines` given):** 100% dark 3D IDE live typing + glowing caret + reflection + IntelliSense + centered pullback.
+- **`mode: "story"` (used whenever `scenes` are present):** Interleaves `"type": "code"` IDE segments (with optional diagonal katana `slash_out: true`) and animated meaning scenes from `story_scenes.py`.
 
-## 2. Invariants
+## 2. Invariants (60fps & Seek-Safe)
 
-1. **Font:** `JetBrains Mono` (500/700, bundled in `templates/fonts/jetbrains-mono-*.woff2`), macro size (`74 px` default at `1080x1920`).
-2. **Dark glass surface:** `#06080C` radial vignette over `#090C12`; active line always gets the subtle translucent strip + mirrored reflection below it.
-3. **Seek-safe timeline:** every character reveal, camera glide, caret color shift, popup, and badge uses non-overlapping `fromTo` / `set` tracks (`track()`), never bare `tl.to()` chains, so HyperFrames parallel workers render identical frames.
-4. **Restrained blur:** older lines use opacity stepping (`0.68`, `0.38`, `0.16`) instead of stacking heavy CSS `filter: blur(...)` across dozens of elements (which can cause black captures in headless Chromium).
-5. **Timed to voice or beat:** every line (`line()` or `timed_line()`) starts on the first spoken/sung word onset (`±0.05 s`) and finishes cleanly by the phrase end.
+1. **True 60 fps (`fps: 60`):** `CodeLyric.fr()` snaps keyframes to `1/60 s` (`16.67 ms`), characters reveal smoothly (`char_fade_s = 0.065`), and every `#world` / `#caret` tween clamps its duration to `< next_t - cur_t` so consecutive tweens never overlap backwards.
+2. **Seek-safe GSAP `track()`:** Every animation (characters, camera, caret, rain, petals, broken heart split, equalizer bars, diagonal slash beam, bubbles) uses `track()` (`tl.set` + `tl.fromTo(..., immediateRender: false)`). Never use CSS `@keyframes` or bare `.to()` chains.
+3. **Zero heavy CSS blur stacks:** Dark story cards use solid `#151821` / subtle border contrast + clean glow shadows instead of stacked `backdrop-filter: blur(...)`, preventing black captures in headless Chromium.
+4. **Synced to audio onsets:** Every lyric line (`timed_line` / `line`) and every story scene (`at` -> `to`) aligns cleanly to `words.json` / musical phrase boundaries (`finals.py` automatically detects `data-fps="60"` from `index.html`).
 
-## 3. Slots & Builder API (`codelyric.py`)
+## 3. Story Scene Types (`scenes[]` in `spec.json`)
 
-- `CodeLyric(project_dir, dur, breadcrumb=(dir, file, fn), audio=..., typing_sfx=False)`
-- `line(tokens, t0, t1, indent=0, tilt=None, caret_color=None, wavy=None)` — `tokens` accepts either a plain code string (auto-tokenized) or explicit `[(text, role), ...]` tuples.
-- `timed_line(parts, indent=0, ...)` — `parts` = `[(text, role, t_start, t_end), ...]` for exact word-level sync from `words.json`.
-- `autocomplete(at, to, items, selected=0, line_idx=None)` — IntelliSense popup under the active caret.
-- `badge(line_idx, at, text="thread", color=None)` — inline diagnostic pill next to a line.
-- `select_token(line_idx, token_text, at)` — cyan selection box around a token.
-- `pullback(at, dur=1.2, scale=0.64, sfx=True)` — temporary 3D zoom-out to frame the wider block.
-- `CodeLyric.from_json(spec_path, project_dir)` / CLI `codelyric.py --spec ... --out ...`.
+- `{"type": "title_card", "at": 0, "to": 2, "title": "...", "subtitle": "...", "meta": "...", "transition": "zoom"}`
+- `{"type": "code", "at": 2, "to": 7.5, "slash_out": true}`
+- `{"type": "chat_bubble", "at": 7.4, "to": 10.6, "time_label": "...", "messages": [{"side": "in"|"out", "text": "...", "at": 7.7}]}`
+- `{"type": "doc_petals", "at": 10.5, "to": 13.8, "text": "...", "highlight": "...", "particles": "petals"|"rain"|"sparks"}`
+- `{"type": "music_card", "at": ..., "to": ..., "song": "...", "artist": "...", "text": "...", "highlights": ["..."]}`
+- `{"type": "calendar_grid", "at": ..., "to": ..., "month": "...", "tag": "...", "events": [{"day": 5, "label": "...", "color": "blue"|"red"|"gray"}]}`
+- `{"type": "widget_grid", "at": ..., "to": ..., "main_text": "...", "sub_text": "...", "focus_title": "...", "focus_sub": "...", "slider_label": "...", "slider_from": 0.35, "slider_to": 0.92}`
+- `{"type": "stickman_scene", "at": ..., "to": ..., "pose": "sitting"|"lying"|"standing"|"reaching", "icon": "broken_heart"|"heart"|"", "rain": true, "bg_text": "...", "eyebrow": "...", "text": "..."}`
+- `{"type": "notes_editor", "at": ..., "to": ..., "folder": "Catatan", "text": "..."}`
+- `{"type": "lockscreen", "at": ..., "to": ..., "date_label": "...", "time_label": "23:59", "text": "...", "pose": "sitting", "song": "...", "artist": "..."}`

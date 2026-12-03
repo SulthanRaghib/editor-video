@@ -207,9 +207,12 @@ One-word presets: `clean`, `editorial`, `meme`, `cinematic`, `launch`, `kinetic`
 - `recipes/hologram-hud/`, **Hologram HUD**: the thing the speaker talks about is scanned into a glowing wireframe,
   target boxes lock onto its parts and values roll in, cut against the face as shot, never over it; ported from
   lemo-opuscar (MIT). Call: "Hologram HUD", "hologram scan". Read its SYSTEM.md first.
-- `recipes/code-lyric/`, **Code Lyric**: faceless 3D-tilted dark IDE kinetic typography (`JetBrains Mono`, glowing
-  caret, active-line glass reflection, IntelliSense popups, wavy red error underlines, macro 3D camera glides); from
-  @dimsfhmii. Call: "Code Lyric", "gaya coding TikTok", "IDE kinetic". Read its SYSTEM.md and codelyric.py first.
+- `recipes/code-lyric/`, **Code Lyric (60fps)**: faceless 3D-tilted dark IDE kinetic typography (`JetBrains Mono`, glowing
+  caret, active-line glass reflection, IntelliSense popups, wavy red error underlines, smooth 60fps 3D camera glides);
+  supports two user-selectable modes: **`lyrics`** (pure code typing, @dimsfhmii) or **`story`** (code + animated visual
+  scenes explaining the song's meaning: chat bubbles, falling petals doc, calendar, iOS widgets, symbolic stickman drama,
+  notes, lockscreen, diagonal katana slash wipes, @alang.x). Always ask which mode the user wants when unclear. Read
+  its `SYSTEM.md` and `codelyric.py` first.
 The visual inventory of every style (playing loops, soundboard, rules) is docs/PLAYBOOK.md.
 **Check the style's prerequisite before planning** (references/broll.md section 6): stan style needs real screen
 recordings, cinematic needs one consistent world of footage. If it is missing, say what is missing and propose another

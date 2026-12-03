@@ -1,6 +1,8 @@
 {
-  "_about": "Code Lyric: 3D-tilted dark IDE kinetic typography (JetBrains Mono, glowing caret, active-line glass reflection, IntelliSense popups). Best for faceless coding tips, song lyrics, quotes, and voiceover stories rendered as code; build with recipes/code-lyric/codelyric.py.",
+  "_about": "Code Lyric v2 (60fps): 3D-tilted dark IDE kinetic typography with two modes — 'lyrics' (code typing only) and 'story' (code + animated meaning scenes: stickman drama, chat bubbles, rose petals doc, calendar, widget grid, lockscreen). Build with recipes/code-lyric/codelyric.py.",
   "_recipe": "recipes/code-lyric",
+  "fps": 60,
+  "modes": ["lyrics", "story"],
   "brand": {
     "accent": "#38BDF8",
     "accentDark": "#0284C7",

@@ -212,6 +212,24 @@ def preview(r):
     print(f"{time.strftime('%H:%M:%S')} preview {r['name']} in {time.time() - t0:.0f} s ({os.path.getsize(out) / 2**20:.1f} MB) -> {out}")
 
 
+def video_fps(r):
+    if r.get("fps"):
+        return int(r["fps"])
+    idx = os.path.join(r["project"], "index.html")
+    if os.path.exists(idx):
+        m = re.search(r'data-fps="(\d+)"', open(idx, encoding="utf-8", errors="ignore").read())
+        if m:
+            return int(m.group(1))
+    return 30
+
+
+def h264_flags(fps=30):
+    return ["-c:v", "libx264", "-threads", X264_THREADS, "-preset", "slow", "-crf", "16", "-maxrate", "20M", "-bufsize", "40M",
+            "-profile:v", "high", "-level", "4.2", "-g", str(fps * 2),
+            "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv",
+            "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart"]
+
+
 def render(r, force=False, no_music=True):
     os.makedirs(r["out"], exist_ok=True)
     pv = os.path.join(r["out"], f"{r['name']} (preview).mp4")
@@ -222,10 +240,11 @@ def render(r, force=False, no_music=True):
     out, log = os.path.join(r["out"], f"{r['name']}.mp4"), os.path.join(r["out"], f"{r['name']}.log")
     master = os.path.join(r["out"], f".master-{r['name']}.mp4")
     t0 = time.time()
+    fps = video_fps(r)
     if not hf_render(r, "delivery", master, log):
         return print(f"FAILED render {r['name']} (see {log})")
-    vf = "fps=30,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv"
-    if run(["ffmpeg", "-v", "error", "-y", "-i", master, "-vf", vf, *H264, out + ".part.mp4"], log):
+    vf = f"fps={fps},format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709:range=tv"
+    if run(["ffmpeg", "-v", "error", "-y", "-i", master, "-vf", vf, *h264_flags(fps), out + ".part.mp4"], log):
         return print(f"FAILED encode {r['name']} (see {log})")
     os.replace(out + ".part.mp4", out)
     os.remove(master)
