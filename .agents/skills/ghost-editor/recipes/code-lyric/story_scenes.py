@@ -390,9 +390,9 @@ def build_story_scene(sc: dict, idx: int, fr_fn, sfx_fn, sound_cfg: dict) -> tup
             f'</div>'
         )
         js.append(
-            f'track("#{sid}_cur", {{x:180, y:180}})'
-            f'.to({fr_fn(t0 + 0.2):.4f}, {{x:620, y:390}}, 0.65, "power2.inOut")'
-            f'.to({fr_fn(t0 + 1.1):.4f}, {{x:260, y:620, scale:0.9}}, 0.55, "power2.inOut");'
+            f'track("#{sid}_cur", {{x:160, y:240}})'
+            f'.to({fr_fn(t0 + 0.25):.4f}, {{x:660, y:360}}, 0.85, "power2.inOut")'
+            f'.to({fr_fn(t0 + 1.45):.4f}, {{x:410, y:520, scale:0.9}}, 0.75, "power2.inOut");'
         )
         js.append(
             f'track("#{sid}_cal", {{scale:0.92, y:30}})'
@@ -488,7 +488,11 @@ def build_story_scene(sc: dict, idx: int, fr_fn, sfx_fn, sound_cfg: dict) -> tup
             wid = f"{sid}_nw{wi}"
             tw = fr_fn(wt0 + w_span * (wi / max(1, len(words))))
             w_spans.append(f'<span id="{wid}">{esc(w)} </span>')
-            js.append(f'track("#{wid}", {{autoAlpha:0, y:6}}).to({tw:.4f}, {{autoAlpha:1, y:0}}, 0.12, "power2.out");')
+            js.append(
+                f'track("#{wid}", {{display:"none", autoAlpha:0, y:6}})'
+                f'.set({tw:.4f}, {{display:"inline"}})'
+                f'.to({tw:.4f}, {{autoAlpha:1, y:0}}, 0.12, "power2.out");'
+            )
         inner = (
             f'<div class="nt-wrap">'
             f'<div class="nt-top"><span>‹ {folder}</span><span>•••</span></div>'

@@ -1,0 +1,160 @@
+{
+  "title": "Merry Christmas, I Miss You - Story Mode 60fps",
+  "dur": 61.05,
+  "fps": 60,
+  "mode": "story",
+  "lang": "en",
+  "breadcrumb": ["src", "december.rs", "fn miss_you"],
+  "audio": "assets/audio.mp3",
+  "audio_vol": 1.0,
+  "typing_sfx": false,
+  "lines": [
+    {
+      "indent": 0,
+      "parts": [
+        ["when", "kw", 0.00, 0.44],
+        ["(", "punct", 0.44, 0.50],
+        ["i_said", "var", 0.50, 0.98],
+        [").", "punct", 0.98, 1.08],
+        ["November", "type", 1.08, 2.30],
+        ["(", "punct", 2.30, 2.38],
+        ["early", "fn", 2.38, 2.86],
+        [") {", "punct", 2.86, 2.94]
+      ]
+    },
+    {
+      "indent": 1,
+      "parts": [
+        ["to_be", "kw", 2.94, 3.56],
+        [".", "punct", 3.56, 3.64],
+        ["playing", "fn", 3.64, 4.16],
+        ["(", "punct", 4.16, 4.24],
+        ["these_songs", "var", 4.24, 5.32],
+        [");", "punct", 5.32, 5.42]
+      ]
+    },
+    {
+      "indent": 1,
+      "wavy": ["wrong"],
+      "parts": [
+        ["now", "kw", 9.88, 10.76],
+        ["(", "punct", 10.76, 10.86],
+        ["look_back", "fn", 10.86, 12.22],
+        [") -> ", "punct", 12.22, 13.36],
+        ["i_was", "var", 13.36, 14.16],
+        ["(", "punct", 14.16, 14.22],
+        ["wrong", "err", 14.22, 14.80],
+        [");", "punct", 14.80, 14.90]
+      ]
+    }
+  ],
+  "badges": [
+    {
+      "line_idx": 2,
+      "at": 14.85,
+      "text": "error"
+    }
+  ],
+  "popups": [
+    {
+      "at": 14.95,
+      "to": 16.35,
+      "line_idx": 2,
+      "items": ["call_now", "stay_silent", "let_go"],
+      "selected": 0
+    }
+  ],
+  "scenes": [
+    {
+      "type": "code",
+      "at": 0.0,
+      "to": 5.60
+    },
+    {
+      "type": "calendar_grid",
+      "at": 5.45,
+      "to": 9.90,
+      "month": "November",
+      "tag": "Too Early",
+      "transition": "whip",
+      "events": [
+        {"day": 3, "label": "These songs", "color": "gray"},
+        {"day": 14, "label": "Look back", "color": "blue"},
+        {"day": 25, "label": "Christmas?", "color": "red"}
+      ]
+    },
+    {
+      "type": "code",
+      "at": 9.82,
+      "to": 16.65,
+      "slash_out": true
+    },
+    {
+      "type": "chat_bubble",
+      "at": 16.55,
+      "to": 25.85,
+      "time_label": "December • 11:14 PM",
+      "transition": "zoom",
+      "messages": [
+        {"side": "out", "text": "So what if I call...", "at": 17.02},
+        {"side": "in", "text": "and you pick up the phone?", "at": 21.78}
+      ]
+    },
+    {
+      "type": "stickman_scene",
+      "at": 25.75,
+      "to": 35.65,
+      "pose": "reaching",
+      "icon": "broken_heart",
+      "rain": true,
+      "bg_text": "MAKE MY WAY TO YOUR GHOST",
+      "eyebrow": "AND I USE THIS HOLIDAY",
+      "text": "to make my way to your ghost",
+      "transition": "zoom"
+    },
+    {
+      "type": "widget_grid",
+      "at": 35.55,
+      "to": 45.25,
+      "main_text": "What if you're lonely?",
+      "sub_text": "You know I am too",
+      "focus_title": "Lonely",
+      "focus_sub": "Waiting on your call",
+      "slider_label": "miss you",
+      "slider_from": 0.28,
+      "slider_to": 0.96,
+      "transition": "whip"
+    },
+    {
+      "type": "notes_editor",
+      "at": 45.15,
+      "to": 49.45,
+      "folder": "Unsent",
+      "text": "And I get the chance to say...",
+      "transition": "fade",
+      "slash_out": true
+    },
+    {
+      "type": "music_card",
+      "at": 49.35,
+      "to": 54.95,
+      "song": "Merry Christmas, I Miss You",
+      "artist": "Holiday Story • 60fps",
+      "text": "Merry Christmas, I miss you.",
+      "highlights": ["Christmas", "miss", "you"],
+      "transition": "zoom"
+    },
+    {
+      "type": "lockscreen",
+      "at": 54.85,
+      "to": 61.05,
+      "date_label": "Friday, December 25",
+      "time_label": "23:59",
+      "text": "I miss you.",
+      "pose": "sitting",
+      "song": "Merry Christmas, I Miss You",
+      "artist": "December • 60fps",
+      "transition": "fade"
+    }
+  ]
+}

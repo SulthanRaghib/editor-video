@@ -1,0 +1,94 @@
+{
+  "title": "Parenting Terbaik Tapi Kosong",
+  "source": "assets/talk.mp4",
+  "words": "build/words.whisper.json",
+  "fps": 30,
+  "platform": "all",
+  "outro": 0,
+  "takes": [
+    {
+      "a": 2.80,
+      "b": 40.42,
+      "note": "uang dan fasilitas tidak cukup tanpa komunikasi"
+    }
+  ],
+  "zoom": {
+    "origin": "50% 34%",
+    "snaps": [
+      [11.60, 1.07],
+      [19.60, 1.09],
+      [28.34, 1.0],
+      [37.65, 1.08]
+    ],
+    "pushes": [
+      {
+        "at": 6.50,
+        "z": 1.06,
+        "until": 11.30
+      },
+      {
+        "at": 21.10,
+        "z": 1.08,
+        "until": 27.45
+      }
+    ],
+    "snapSfx": false
+  },
+  "captions": {
+    "style": "hype",
+    "group": 3,
+    "size": 66,
+    "accent": "#FFCC00",
+    "accent2": "#FF4D4D",
+    "keywords": [
+      "kerja",
+      "nyaman",
+      "uang",
+      "fasilitas",
+      "parenting",
+      "kosong",
+      "komunikasi",
+      "bonding",
+      "hadir"
+    ]
+  },
+  "layout": {
+    "cardY": 990,
+    "capBottom": 430,
+    "slotY": 210
+  },
+  "mix": {
+    "roleDb": {
+      "ui": -15,
+      "whoosh": -14,
+      "impact": -10,
+      "meme": -6
+    }
+  },
+  "beats": [
+    {
+      "type": "emoji",
+      "at": 16.90,
+      "to": 19.36,
+      "name": "brain",
+      "size": 210,
+      "sfx": "pop"
+    },
+    {
+      "type": "emoji",
+      "at": 23.40,
+      "to": 27.20,
+      "name": "mind-blown",
+      "size": 210,
+      "sfx": "impact-2"
+    },
+    {
+      "type": "emoji",
+      "at": 37.65,
+      "to": 40.25,
+      "name": "fire",
+      "size": 210,
+      "sfx": "pop"
+    }
+  ]
+}

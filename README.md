@@ -10,8 +10,8 @@
 
 - 🤖 **Agent-Ready Workspace (`.agents/skills/ghost-editor`)**
   Seluruh skill, memori resep, desain token, dan konfigurasi aturan sudah tertanam di dalam folder proyek. Saat repositori di-clone ke perangkat baru, AI agent langsung mengenali seluruh gaya dan workflow tanpa perlu mempelajari ulang dari nol.
-- 💻 **Resep Kustom `Code Lyric` (3D IDE Kinetic Typography)**
-  Mengubah lirik lagu, monolog, atau kutipan menjadi tampilan kode bergaya Rust di editor gelap 3D (`JetBrains Mono` 74 px, kamera perspektif 3D, *caret* menyala mengikuti warna token, refleksi kaca baris aktif, *wavy error underline*, *badge* diagnostik, kotak seleksi token, popup *IntelliSense autocomplete*, dan kamera *pullback* otomatis).
+- 💻 **Resep Kustom `Code Lyric v2` (`60 fps` — Mode `lyrics` & `story`)**
+  Mendukung **2 mode** mulus pada `60 fps`: mode **`lyrics`** (editor kode 3D gelap `JetBrains Mono` 74 px, *glowing caret*, refleksi kaca baris aktif, *wavy underline*, *badge*, dan popup *IntelliSense*) serta mode **`story`** (menggabungkan blok kode + transisi sabetan diagonal dengan 9 animasi visual makna lagu: `title_card`, `chat_bubble`, `doc_petals`, `music_card`, `calendar_grid`, `widget_grid`, `stickman_scene`, `notes_editor`, dan `lockscreen`).
 - ✂️ **Auto-Clipper & Reframing `9:16`**
   Mendukung pemotongan klip dari tautan YouTube (`yt-dlp`) maupun file lokal, lengkap dengan pelacakan wajah (`face_track.py`), transkripsi kata-demi-kata (`transcribe.py` / Whisper), serta pemotongan *silence* otomatis.
 - 🎨 **19 Resep Tata Letak & 8 Preset Gaya**
@@ -120,12 +120,13 @@ editor-video/
 │   ├── 🎨 taste.json                     # Profil preferensi visual & estetika proyek
 │   │
 │   ├── 🧩 recipes/                       # 19 arsitektur layout/komposisi (termasuk resep kustom)
-│   │   ├── 💻 code-lyric/                # Resep 3D IDE Kinetic Typography
-│   │   │   ├── codelyric.py              # Engine builder HTML/GSAP seek-safe & CLI JSON
-│   │   │   ├── house.json                # Design token (palet IDE gelap, font, kamera 3D, SFX)
-│   │   │   ├── README.md                 # Panduan alur penggunaan Code Lyric
-│   │   │   ├── SYSTEM.md                 # Invarian arsitektur & API kelas CodeLyric
-│   │   │   └── example/demo_spec.json    # Contoh spesifikasi Code Lyric Bahasa Indonesia
+│   │   ├── 💻 code-lyric/                # Resep 60fps 3D IDE Kinetic + Animasi Makna Lagu
+│   │   │   ├── codelyric.py              # Engine builder HTML/GSAP seek-safe 60fps & CLI JSON
+│   │   │   ├── story_scenes.py           # Modul 9 adegan visual makna lagu (stickman, chat, kalender, dll.)
+│   │   │   ├── house.json                # Design token (palet IDE gelap, font, kamera 3D, motion 60fps)
+│   │   │   ├── README.md                 # Panduan alur penggunaan Code Lyric (mode lyrics & story)
+│   │   │   ├── SYSTEM.md                 # Invarian arsitektur, mode, & skema scenes[]
+│   │   │   └── example/                  # Contoh demo_spec.json (lyrics) & demo_story_spec.json (story)
 │   │   ├── 📰 caption-news/              # Format berita dengan kartu judul & sorotan teks
 │   │   ├── 📱 clean-os/                  # Gaya UI bersih & minimalis
 │   │   ├── 📝 seoul-list/                # Format daftar/editorial estetik berpusat pada B-roll
@@ -145,10 +146,12 @@ editor-video/
 │       └── library_restore.py            # Pengunduh otomatis aset SFX/musik CC0 & emoji
 │
 ├── 🎬 projects/                          # Menyimpan spec.json, reel.json & words.json ringan per proyek
-│   ├── code-lyric-suatu-saat/            # Contoh proyek produksi Code Lyric lagu Indonesia
+│   ├── code-lyric-suatu-saat/            # Contoh proyek Code Lyric mode lyrics (lagu Indonesia)
+│   ├── code-lyric-merry-christmas/       # Contoh proyek Code Lyric v2 60fps mode story
 │   ├── ref-tiktok-7713132142271696148/   # Hasil studi transkrip video referensi TikTok (@dimsfhmii)
 │   ├── yt-6QyRGE6Cg8E/                   # Konfigurasi klip vertikal YouTube #1
-│   └── yt-qMEZ8CvjK3I/                   # Konfigurasi multi-klip vertikal YouTube #2 (3 klip)
+│   ├── yt-qMEZ8CvjK3I/                   # Konfigurasi multi-klip vertikal YouTube #2 (3 klip)
+│   └── yt-a1vF5eRVlJQ/                   # Konfigurasi multi-klip vertikal YouTube #3 (3 klip)
 │
 └── 📤 result/                            # Folder keluaran video final (.mp4 di-ignore dari Git)
 ```

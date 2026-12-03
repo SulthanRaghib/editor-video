@@ -1,0 +1,92 @@
+{
+  "title": "1000 Nasihat vs Teladan Orang Tua",
+  "source": "assets/talk.mp4",
+  "words": "build/words.whisper.json",
+  "fps": 30,
+  "platform": "all",
+  "outro": 0,
+  "takes": [
+    {
+      "a": 1.08,
+      "b": 34.48,
+      "note": "nasihat vs teladan orang tua"
+    }
+  ],
+  "zoom": {
+    "origin": "50% 34%",
+    "snaps": [
+      [8.00, 1.08],
+      [18.70, 1.0],
+      [26.85, 1.09]
+    ],
+    "pushes": [
+      {
+        "at": 1.20,
+        "z": 1.07,
+        "until": 7.70
+      },
+      {
+        "at": 29.95,
+        "z": 1.08,
+        "until": 34.40
+      }
+    ],
+    "snapSfx": false
+  },
+  "captions": {
+    "style": "hype",
+    "group": 3,
+    "size": 66,
+    "accent": "#FFCC00",
+    "accent2": "#FF4D4D",
+    "keywords": [
+      "nasihat",
+      "hargai",
+      "bentak-bentak",
+      "menindas",
+      "dilihat",
+      "seribu",
+      "teladan",
+      "visualisasi"
+    ]
+  },
+  "layout": {
+    "cardY": 990,
+    "capBottom": 430,
+    "slotY": 210
+  },
+  "mix": {
+    "roleDb": {
+      "ui": -15,
+      "whoosh": -14,
+      "impact": -10,
+      "meme": -6
+    }
+  },
+  "beats": [
+    {
+      "type": "emoji",
+      "at": 13.30,
+      "to": 16.50,
+      "name": "scream",
+      "size": 210,
+      "sfx": "impact-2"
+    },
+    {
+      "type": "emoji",
+      "at": 27.00,
+      "to": 29.40,
+      "name": "mind-blown",
+      "size": 210,
+      "sfx": "pop"
+    },
+    {
+      "type": "emoji",
+      "at": 30.25,
+      "to": 33.80,
+      "name": "fire",
+      "size": 210,
+      "sfx": "impact-2"
+    }
+  ]
+}
