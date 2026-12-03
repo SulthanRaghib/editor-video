@@ -10,8 +10,8 @@
 
 - 🤖 **Agent-Ready Workspace (`.agents/skills/ghost-editor`)**
   Seluruh skill, memori resep, desain token, dan konfigurasi aturan sudah tertanam di dalam folder proyek. Saat repositori di-clone ke perangkat baru, AI agent langsung mengenali seluruh gaya dan workflow tanpa perlu mempelajari ulang dari nol.
-- 💻 **Resep Kustom `Code Lyric v2` (`60 fps` — Mode `lyrics` & `story`)**
-  Mendukung **2 mode** mulus pada `60 fps`: mode **`lyrics`** (editor kode 3D gelap `JetBrains Mono` 74 px, *glowing caret*, refleksi kaca baris aktif, *wavy underline*, *badge*, dan popup *IntelliSense*) serta mode **`story`** (menggabungkan blok kode + transisi sabetan diagonal dengan 9 animasi visual makna lagu: `title_card`, `chat_bubble`, `doc_petals`, `music_card`, `calendar_grid`, `widget_grid`, `stickman_scene`, `notes_editor`, dan `lockscreen`).
+- 💻 **Resep Kustom `Code Lyric v2` (`60 fps` / `120 fps` — Mode `lyrics` & `story`)**
+  Mendukung **2 mode** super mulus hingga **`120 fps`** (H.264 High@5.2): mode **`lyrics`** (editor kode 3D gelap `JetBrains Mono` 74 px, *glowing caret*, refleksi kaca baris aktif, *wavy underline*, *badge*, dan popup *IntelliSense*) serta mode **`story`** (menggabungkan blok kode + transisi sabetan diagonal dengan 12 animasi visual makna lagu: `title_card`, `chat_bubble`, `doc_petals`, `music_card`, `calendar_grid`, `widget_grid`, `stickman_scene`, `notes_editor`, `lockscreen`, `atom_cosmos`, `crowded_lonely`, dan `light_path`).
 - ✂️ **Auto-Clipper & Reframing `9:16`**
   Mendukung pemotongan klip dari tautan YouTube (`yt-dlp`) maupun file lokal, lengkap dengan pelacakan wajah (`face_track.py`), transkripsi kata-demi-kata (`transcribe.py` / Whisper), serta pemotongan *silence* otomatis.
 - 🎨 **19 Resep Tata Letak & 8 Preset Gaya**
@@ -148,6 +148,7 @@ editor-video/
 ├── 🎬 projects/                          # Menyimpan spec.json, reel.json & words.json ringan per proyek
 │   ├── code-lyric-suatu-saat/            # Contoh proyek Code Lyric mode lyrics (lagu Indonesia)
 │   ├── code-lyric-merry-christmas/       # Contoh proyek Code Lyric v2 60fps mode story
+│   ├── code-lyric-iqro/                  # Contoh proyek Code Lyric v2 120fps mode story + kosmik/cahaya
 │   ├── ref-tiktok-7713132142271696148/   # Hasil studi transkrip video referensi TikTok (@dimsfhmii)
 │   ├── yt-6QyRGE6Cg8E/                   # Konfigurasi klip vertikal YouTube #1
 │   ├── yt-qMEZ8CvjK3I/                   # Konfigurasi multi-klip vertikal YouTube #2 (3 klip)

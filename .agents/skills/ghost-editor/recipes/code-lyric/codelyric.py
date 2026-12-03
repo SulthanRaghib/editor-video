@@ -472,7 +472,12 @@ class CodeLyric:
 
             sorted_pbs = sorted(self.pullbacks, key=lambda x: x["at"])
             max_cols = max(
-                (l["indent"] * TY["indent_chars"] + sum(len(t) for t, _ in l["tokens"]) for l in self.lines),
+                (
+                    l["indent"] * TY["indent_chars"]
+                    + sum(len(t) for t, _ in l["tokens"])
+                    + sum(len(b["text"]) + 4 for b in badge_map.get(l["idx"], []))
+                    for l in self.lines
+                ),
                 default=20,
             )
 

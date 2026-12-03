@@ -1,0 +1,153 @@
+{
+  "title": "Iqro (Raim Laode) - Story Mode 120fps",
+  "dur": 46.86,
+  "fps": 120,
+  "mode": "story",
+  "lang": "id",
+  "breadcrumb": ["src", "semesta.rs", "fn iqro"],
+  "audio": "assets/audio.mp3",
+  "audio_vol": 1.0,
+  "typing_sfx": false,
+  "lines": [
+    {
+      "indent": 0,
+      "parts": [
+        ["fn ", "kw", 0.00, 0.40],
+        ["iqro", "fn", 0.40, 1.78],
+        ["(", "punct", 1.78, 1.90],
+        ["siapa_ku", "var", 1.90, 4.04],
+        [") {", "punct", 4.04, 4.30]
+      ]
+    },
+    {
+      "indent": 1,
+      "parts": [
+        ["return ", "kw", 4.30, 5.20],
+        ["Sebenarnya", "type", 5.20, 6.60],
+        [";", "punct", 6.60, 6.80]
+      ]
+    },
+    {
+      "indent": 1,
+      "parts": [
+        ["sampai", "kw", 13.82, 15.16],
+        ["(", "punct", 15.16, 15.24],
+        ["masa_ini", "var", 15.24, 17.26],
+        [")", "punct", 17.26, 17.40]
+      ]
+    },
+    {
+      "indent": 2,
+      "parts": [
+        [".", "punct", 17.50, 17.60],
+        ["masih_mencari", "fn", 17.60, 20.10],
+        ["(", "punct", 20.10, 20.18],
+        ["Makna", "type", 20.18, 21.00],
+        [");", "punct", 21.00, 21.14]
+      ]
+    },
+    {
+      "indent": 0,
+      "parts": [
+        ["  ", "plain", 42.82, 42.90],
+        ["berjanji", "fn", 42.90, 43.45],
+        ["(", "punct", 43.45, 43.52],
+        ["Jadi", "type", 43.52, 43.95],
+        ["::", "muted", 43.95, 44.05],
+        ["Baik", "type", 44.05, 44.40],
+        ["); }", "punct", 44.40, 44.60]
+      ]
+    }
+  ],
+  "popups": [
+    {
+      "at": 6.65,
+      "to": 7.45,
+      "line_idx": 1,
+      "items": ["atom_kecil", "hamba", "fana"],
+      "selected": 0
+    }
+  ],
+  "badges": [
+    {
+      "line_idx": 3,
+      "at": 21.05,
+      "text": "search"
+    }
+  ],
+  "selections": [
+    {
+      "line_idx": 3,
+      "token": "Makna",
+      "at": 21.10
+    }
+  ],
+  "pullbacks": [
+    {
+      "at": 44.70,
+      "dur": 2.10,
+      "scale": 0.68,
+      "sfx": true
+    }
+  ],
+  "scenes": [
+    {
+      "type": "code",
+      "at": 0.0,
+      "to": 7.55,
+      "slash_out": true
+    },
+    {
+      "type": "atom_cosmos",
+      "at": 7.45,
+      "to": 13.88,
+      "bg_text": "HANYA ATOM KECIL",
+      "eyebrow": "HAKIKAT MANUSIA",
+      "text": "Hanya atom yang kecil, besar sombongnya.",
+      "small_word": "kecil",
+      "big_word": "sombongnya",
+      "transition": "zoom"
+    },
+    {
+      "type": "code",
+      "at": 13.78,
+      "to": 21.82,
+      "slash_out": true
+    },
+    {
+      "type": "crowded_lonely",
+      "at": 21.72,
+      "to": 28.62,
+      "bg_text": "RAMAI NAN SUNYI",
+      "eyebrow": "TENTANG ARTI DUNIA",
+      "text": "yang ramai nan sunyi",
+      "pings": ["bising", "keramaian", "notifikasi", "pujian", "ego", "chat", "sorak", "fana"],
+      "transition": "whip"
+    },
+    {
+      "type": "light_path",
+      "at": 28.52,
+      "to": 36.82,
+      "bg_text": "MENUJU CAHAYA",
+      "eyebrow": "BANTU AKU BERJALAN",
+      "text": "menuju cahaya",
+      "sub_text": "meninggalkan gelapnya dunia",
+      "transition": "zoom"
+    },
+    {
+      "type": "doc_petals",
+      "at": 36.72,
+      "to": 42.85,
+      "text": "Lalu aku berjanji menjadi yang baik.",
+      "highlight": "menjadi yang baik",
+      "particles": "sparks",
+      "transition": "zoom",
+      "slash_out": true
+    },
+    {
+      "type": "code",
+      "at": 42.75,
+      "to": 46.86
+    }
+  ]
+}

@@ -224,8 +224,10 @@ def video_fps(r):
 
 
 def h264_flags(fps=30):
-    return ["-c:v", "libx264", "-threads", X264_THREADS, "-preset", "slow", "-crf", "16", "-maxrate", "20M", "-bufsize", "40M",
-            "-profile:v", "high", "-level", "4.2", "-g", str(fps * 2),
+    lvl = "5.2" if fps > 60 else "4.2"
+    rate, buf = ("35M", "70M") if fps > 60 else ("20M", "40M")
+    return ["-c:v", "libx264", "-threads", X264_THREADS, "-preset", "slow", "-crf", "16", "-maxrate", rate, "-bufsize", buf,
+            "-profile:v", "high", "-level", lvl, "-g", str(fps * 2),
             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv",
             "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart"]
 

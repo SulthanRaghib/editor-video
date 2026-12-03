@@ -123,6 +123,23 @@ STORY_CSS = """
 .lk-time { font-size: 168px; font-weight: 700; color: #F8FAFC; letter-spacing: -0.03em; line-height: 1.0; margin-top: 12px; text-align: center; }
 .lk-lyric { font-size: 48px; font-weight: 700; color: #60A5FA; text-align: center; max-width: 840px; line-height: 1.35; }
 .lk-pill { width: 820px; background: #151822; border: 2px solid rgba(255,255,255,0.12); border-radius: 34px; padding: 26px 34px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 24px 70px rgba(0,0,0,0.72); }
+
+/* 10. Atom Cosmos (micro ego vs universe) */
+.at-bg { background: radial-gradient(circle at 50% 42%, #0B1224 0%, #04060B 80%); }
+.at-core { position: relative; width: 640px; height: 640px; display: flex; align-items: center; justify-content: center; }
+.at-cap { margin-top: 26px; font-family: 'Inter', sans-serif; font-size: 62px; font-weight: 700; text-align: center; color: #F8FAFC; line-height: 1.28; max-width: 880px; }
+.at-star { position: absolute; border-radius: 50%; background: #E2E8F0; pointer-events: none; }
+
+/* 11. Crowded Lonely ("ramai nan sunyi") */
+.cl-bg { background: radial-gradient(circle at 50% 48%, #0F172A 0%, #05070B 76%); }
+.cl-node { position: absolute; border-radius: 50%; pointer-events: none; }
+.cl-ping { position: absolute; padding: 12px 22px; border-radius: 22px; background: #1E293B; border: 1px solid rgba(148,163,184,0.22); color: #94A3B8; font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 700; pointer-events: none; }
+
+/* 12. Light Path ("menuju cahaya" / "menjadi yang baik") */
+.lp-bg { background: radial-gradient(ellipse at 50% 18%, #2E2412 0%, #090D16 48%, #04060A 100%); }
+.lp-beam { position: absolute; top: -60px; left: 50%; width: 520px; height: 1350px; transform: translateX(-50%); background: linear-gradient(to bottom, rgba(253,224,71,0.34) 0%, rgba(56,189,248,0.14) 55%, rgba(0,0,0,0) 100%); clip-path: polygon(36% 0%, 64% 0%, 100% 100%, 0% 100%); pointer-events: none; }
+.lp-floor { width: 780px; height: 3px; background: linear-gradient(90deg, transparent, #FDE68A, #38BDF8, transparent); margin-top: -12px; }
+.lp-mote { position: absolute; border-radius: 50%; background: #FDE68A; pointer-events: none; }
 """
 
 
@@ -522,6 +539,177 @@ def build_story_scene(sc: dict, idx: int, fr_fn, sfx_fn, sound_cfg: dict) -> tup
             f'<svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#F8FAFC"/><polygon points="18,14 31,22 18,30" fill="#0F172A"/></svg>'
             f'</div>'
             f'</div>'
+        )
+
+    elif kind == "atom_cosmos":
+        extra_cls = " at-bg"
+        bg_txt = esc(sc.get("bg_text", "HANYA ATOM KECIL"))
+        top_txt = esc(sc.get("eyebrow", "SIAPAKAH AKU?"))
+        main_txt = sc.get("text", "Hanya atom yang kecil, besar sombongnya")
+        hl_small = sc.get("small_word", "kecil")
+        hl_big = sc.get("big_word", "sombongnya")
+
+        # Ambient cosmos stars
+        stars = []
+        for si in range(20):
+            stid = f"{sid}_st{si}"
+            sx, sy = 60 + ((si * 137) % 960), 120 + ((si * 211) % 1620)
+            sz = 3 + (si % 4) * 2
+            stars.append(f'<div id="{stid}" class="at-star" style="left:{sx}px;top:{sy}px;width:{sz}px;height:{sz}px"></div>')
+            st_t = fr_fn(t0 + (si * 0.12) % max(0.3, (t1 - t0) * 0.5))
+            js.append(
+                f'track("#{stid}", {{autoAlpha:0.15, scale:0.8}})'
+                f'.to({st_t:.4f}, {{autoAlpha:0.85, scale:1.35}}, {max(0.4, (t1 - st_t) * 0.5):.3f}, "sine.inOut")'
+                f'.to({fr_fn((t1 + st_t) / 2):.4f}, {{autoAlpha:0.25, scale:0.9}}, {max(0.3, (t1 - st_t) * 0.45):.3f}, "sine.inOut");'
+            )
+
+        atom_svg = (
+            f'<svg width="620" height="620" viewBox="0 0 620 620" overflow="visible">'
+            f'<circle cx="310" cy="310" r="250" stroke="rgba(239,68,68,0.28)" stroke-width="3" stroke-dasharray="10 12" fill="none"/>'
+            f'<g id="{sid}_o1">'
+            f'<ellipse cx="310" cy="310" rx="235" ry="92" transform="rotate(-24 310 310)" stroke="#38BDF8" stroke-width="4" opacity="0.72" fill="none"/>'
+            f'<circle cx="515" cy="218" r="11" fill="#38BDF8"/></g>'
+            f'<g id="{sid}_o2">'
+            f'<ellipse cx="310" cy="310" rx="235" ry="92" transform="rotate(36 310 310)" stroke="#34D399" stroke-width="4" opacity="0.72" fill="none"/>'
+            f'<circle cx="122" cy="442" r="10" fill="#34D399"/></g>'
+            f'<g id="{sid}_o3">'
+            f'<ellipse cx="310" cy="310" rx="210" ry="82" transform="rotate(88 310 310)" stroke="#F59E0B" stroke-width="3.5" opacity="0.6" fill="none"/>'
+            f'<circle cx="310" cy="100" r="9" fill="#FDE68A"/></g>'
+            f'<circle id="{sid}_core" cx="310" cy="310" r="14" fill="#F8FAFC"/>'
+            f'<text x="310" y="346" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono" font-size="18">0.000001 mm</text>'
+            f'</svg>'
+        )
+        dur_sc = max(0.8, t1 - t0)
+        js.append(f'track("#{sid}_o1", {{rotation:0, svgOrigin:"310 310"}}).to({fr_fn(t0):.4f}, {{rotation:220}}, {dur_sc:.3f}, "none");')
+        js.append(f'track("#{sid}_o2", {{rotation:0, svgOrigin:"310 310"}}).to({fr_fn(t0):.4f}, {{rotation:-190}}, {dur_sc:.3f}, "none");')
+        js.append(f'track("#{sid}_o3", {{rotation:0, svgOrigin:"310 310"}}).to({fr_fn(t0):.4f}, {{rotation:160}}, {dur_sc:.3f}, "none");')
+        js.append(f'track("#{sid}_core", {{scale:0.85, svgOrigin:"310 310"}}).to({fr_fn(t0 + dur_sc*0.4):.4f}, {{scale:1.35}}, {dur_sc*0.5:.3f}, "sine.inOut");')
+
+        # Render highlighted caption word by word
+        w_spans = []
+        words = main_txt.split()
+        for wi, w in enumerate(words):
+            wid = f"{sid}_aw{wi}"
+            tw = fr_fn(t0 + 0.15 + max(0.5, dur_sc * 0.72) * (wi / max(1, len(words))))
+            wl = w.strip(",.!?").lower()
+            col = "#34D399" if hl_small.lower() in wl else ("#F87171" if hl_big.lower() in wl else "#F8FAFC")
+            w_spans.append(f'<span id="{wid}" style="display:inline-block;margin-right:12px">{esc(w)}</span>')
+            js.append(f'track("#{wid}", {{autoAlpha:0, y:12, color:"#475569"}}).to({tw:.4f}, {{autoAlpha:1, y:0, color:"{col}"}}, 0.24, "power3.out");')
+
+        inner = (
+            f'{"".join(stars)}'
+            f'<div class="sm-ghost">{bg_txt}</div>'
+            f'<div class="at-core">{atom_svg}</div>'
+            f'<div class="sm-fg">{top_txt}</div>'
+            f'<div class="at-cap">{"".join(w_spans)}</div>'
+        )
+
+    elif kind == "crowded_lonely":
+        extra_cls = " cl-bg"
+        bg_txt = esc(sc.get("bg_text", "RAMAI NAN SUNYI"))
+        top_txt = esc(sc.get("eyebrow", "TENTANG ARTI DUNIA"))
+        fg_txt = esc(sc.get("text", "yang ramai nan sunyi"))
+        pings = sc.get("pings", ["notif", "chat", "bising", "keramaian", "tawa", "lalu-lalang", "pesan", "sorak"])
+
+        noise_html = []
+        coords = [(95, 290), (740, 320), (80, 560), (780, 610), (110, 1280), (730, 1340), (140, 1520), (700, 1540)]
+        dur_sc = max(0.8, t1 - t0)
+        for pi, lbl in enumerate(pings[:8]):
+            pid = f"{sid}_pg{pi}"
+            px, py = coords[pi]
+            dx = -50 if px < 500 else 50
+            noise_html.append(f'<div id="{pid}" class="cl-ping" style="left:{px}px;top:{py}px">{esc(lbl)}</div>')
+            pt = fr_fn(t0 + 0.12 + (pi * 0.14))
+            js.append(
+                f'track("#{pid}", {{autoAlpha:0, x:{-dx}, scale:0.85}})'
+                f'.to({pt:.4f}, {{autoAlpha:0.78, x:0, scale:1}}, 0.45, "power2.out")'
+                f'.to({fr_fn(min(t1 - 0.15, pt + 0.8)):.4f}, {{x:{dx}, autoAlpha:0.32}}, {max(0.4, dur_sc * 0.55):.3f}, "sine.inOut");'
+            )
+
+        # Calm spotlight ring + lonely stickman in center
+        center_svg = (
+            f'<svg width="420" height="420" viewBox="0 0 420 420">'
+            f'<circle cx="210" cy="210" r="180" fill="rgba(15,23,42,0.88)" stroke="rgba(56,189,248,0.35)" stroke-width="3"/>'
+            f'<circle id="{sid}_ring" cx="210" cy="210" r="140" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="2" stroke-dasharray="6 8"/>'
+            f'</svg>'
+        )
+        js.append(f'track("#{sid}_ring", {{rotation:0, svgOrigin:"210 210"}}).to({fr_fn(t0):.4f}, {{rotation:90}}, {dur_sc:.3f}, "none");')
+        js.append(f'track("#{sid}_fg", {{autoAlpha:0, y:18}}).to({fr_fn(t0 + 0.35):.4f}, {{autoAlpha:1, y:0}}, 0.42, "power3.out");')
+        inner = (
+            f'{"".join(noise_html)}'
+            f'<div class="sm-ghost">{bg_txt}</div>'
+            f'<div style="position:relative;display:flex;align-items:center;justify-content:center;z-index:6">'
+            f'{center_svg}'
+            f'<div style="position:absolute">{_stickman_svg("sitting")}</div>'
+            f'</div>'
+            f'<div class="sm-fg">{top_txt}</div>'
+            f'<div id="{sid}_fg" class="sm-sub">{fg_txt}</div>'
+        )
+
+    elif kind == "light_path":
+        extra_cls = " lp-bg"
+        bg_txt = esc(sc.get("bg_text", "MENUJU CAHAYA"))
+        top_txt = esc(sc.get("eyebrow", "BANTU AKU BERJALAN"))
+        fg_txt = esc(sc.get("text", "menuju cahaya"))
+        sub_txt = esc(sc.get("sub_text", ""))
+        dur_sc = max(0.8, t1 - t0)
+
+        motes = []
+        for mi in range(18):
+            mid = f"{sid}_mt{mi}"
+            mx = 240 + ((mi * 67) % 600)
+            my0 = 1380 - (mi % 4) * 140
+            my1 = 220 - (mi % 3) * 80
+            msz = 5 + (mi % 4) * 3
+            motes.append(f'<div id="{mid}" class="lp-mote" style="left:{mx}px;top:0;width:{msz}px;height:{msz}px"></div>')
+            mt = fr_fn(t0 + (mi * 0.09) % max(0.3, dur_sc * 0.35))
+            js.append(
+                f'track("#{mid}", {{y:{my0}, autoAlpha:0, scale:0.7}})'
+                f'.to({mt:.4f}, {{autoAlpha:0.85, scale:1.15}}, 0.25, "power2.out")'
+                f'.to({fr_fn(mt + 0.2):.4f}, {{y:{my1}, autoAlpha:0.1}}, {max(0.7, dur_sc * 0.72):.3f}, "none");'
+            )
+
+        # Walking stickman figure stepping forward smoothly toward light
+        walk_svg = (
+            f'<svg id="{sid}_walker" width="280" height="310" viewBox="0 0 280 310" overflow="visible">'
+            f'<circle cx="140" cy="64" r="30" stroke="#F8FAFC" stroke-width="9" fill="none"/>'
+            f'<line x1="140" y1="94" x2="144" y2="186" stroke="#F8FAFC" stroke-width="9" stroke-linecap="round"/>'
+            f'<line id="{sid}_arm1" x1="142" y1="122" x2="104" y2="168" stroke="#F8FAFC" stroke-width="8" stroke-linecap="round"/>'
+            f'<line id="{sid}_arm2" x1="142" y1="122" x2="184" y2="156" stroke="#FDE68A" stroke-width="8" stroke-linecap="round"/>'
+            f'<line id="{sid}_leg1" x1="144" y1="186" x2="112" y2="274" stroke="#F8FAFC" stroke-width="9" stroke-linecap="round"/>'
+            f'<line id="{sid}_leg2" x1="144" y1="186" x2="178" y2="270" stroke="#FDE68A" stroke-width="9" stroke-linecap="round"/>'
+            f'</svg>'
+        )
+        n_steps = max(3, int(dur_sc / 0.55))
+        wtr = f'track("#{sid}_walker", {{y:20, scale:1.05}})'
+        l1tr = f'track("#{sid}_leg1", {{rotation:0, svgOrigin:"144 186"}})'
+        l2tr = f'track("#{sid}_leg2", {{rotation:0, svgOrigin:"144 186"}})'
+        a1tr = f'track("#{sid}_arm1", {{rotation:0, svgOrigin:"142 122"}})'
+        a2tr = f'track("#{sid}_arm2", {{rotation:0, svgOrigin:"142 122"}})'
+        for sk in range(n_steps):
+            tk = fr_fn(t0 + sk * 0.55)
+            ang = 12 if sk % 2 == 0 else -12
+            wtr += f'.to({tk:.4f}, {{y:{16 - sk * 4}, scale:{max(0.76, 1.04 - sk * 0.025):.3f}}}, 0.52, "sine.inOut")'
+            l1tr += f'.to({tk:.4f}, {{rotation:{ang}}}, 0.50, "sine.inOut")'
+            l2tr += f'.to({tk:.4f}, {{rotation:{-ang}}}, 0.50, "sine.inOut")'
+            a1tr += f'.to({tk:.4f}, {{rotation:{-ang*0.8:.1f}}}, 0.50, "sine.inOut")'
+            a2tr += f'.to({tk:.4f}, {{rotation:{ang*0.8:.1f}}}, 0.50, "sine.inOut")'
+        js.extend([wtr + ";", l1tr + ";", l2tr + ";", a1tr + ";", a2tr + ";"])
+        js.append(f'track("#{sid}_fg", {{autoAlpha:0, y:18}}).to({fr_fn(t0 + 0.25):.4f}, {{autoAlpha:1, y:0}}, 0.45, "power3.out");')
+        if sub_txt:
+            js.append(f'track("#{sid}_sub2", {{autoAlpha:0, y:14}}).to({fr_fn(t0 + dur_sc * 0.48):.4f}, {{autoAlpha:1, y:0}}, 0.45, "power2.out");')
+
+        sub_block = f'<div id="{sid}_sub2" style="margin-top:16px;font-family:Playfair Display,serif;font-size:48px;color:#FDE68A;text-align:center">{sub_txt}</div>' if sub_txt else ""
+        inner = (
+            f'<div class="lp-beam"></div>'
+            f'{"".join(motes)}'
+            f'<div class="sm-ghost" style="top:24%;color:rgba(253,224,71,0.08)">{bg_txt}</div>'
+            f'<div style="display:flex;flex-direction:column;align-items:center;z-index:6;margin-top:80px">'
+            f'{walk_svg}<div class="lp-floor"></div>'
+            f'</div>'
+            f'<div class="sm-fg" style="color:#FDE68A;margin-top:40px">{top_txt}</div>'
+            f'<div id="{sid}_fg" class="sm-sub">{fg_txt}</div>'
+            f'{sub_block}'
         )
 
     html = f'<div id="{sid}" class="sc-card{extra_cls}">{inner}</div>{slash_html}'

@@ -27,3 +27,6 @@ When a user asks for **Code Lyric**, always offer or check which mode fits:
 - `{"type": "stickman_scene", "at": ..., "to": ..., "pose": "sitting"|"lying"|"standing"|"reaching", "icon": "broken_heart"|"heart"|"", "rain": true, "bg_text": "...", "eyebrow": "...", "text": "..."}`
 - `{"type": "notes_editor", "at": ..., "to": ..., "folder": "Catatan", "text": "..."}`
 - `{"type": "lockscreen", "at": ..., "to": ..., "date_label": "...", "time_label": "23:59", "text": "...", "pose": "sitting", "song": "...", "artist": "..."}`
+- `{"type": "atom_cosmos", "at": ..., "to": ..., "bg_text": "HANYA ATOM KECIL", "eyebrow": "SIAPAKAH AKU?", "text": "...", "small_word": "kecil", "big_word": "sombongnya"}`
+- `{"type": "crowded_lonely", "at": ..., "to": ..., "bg_text": "RAMAI NAN SUNYI", "eyebrow": "...", "text": "...", "pings": ["...", "..."]}`
+- `{"type": "light_path", "at": ..., "to": ..., "bg_text": "MENUJU CAHAYA", "eyebrow": "...", "text": "...", "sub_text": "..."}`
