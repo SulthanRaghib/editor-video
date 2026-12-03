@@ -1,0 +1,75 @@
+{
+  "name": "code-lyric",
+  "version": 1,
+  "about": "3D-tilted dark IDE kinetic typography: JetBrains Mono code typed character-by-character with glowing caret, active-line glass reflection, syntax highlighting, IntelliSense popups, and shallow 3D camera glides.",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "palette": {
+    "bg": "#06080C",
+    "editor": "#090C12",
+    "active_bg": "rgba(255, 255, 255, 0.045)",
+    "active_border": "rgba(255, 255, 255, 0.10)",
+    "indent_guide": "rgba(255, 255, 255, 0.08)",
+    "breadcrumb": "#6B7280",
+    "tokens": {
+      "kw": "#C678DD",
+      "fn": "#38BDF8",
+      "var": "#E5A952",
+      "type": "#34D399",
+      "str": "#7DD3FC",
+      "err": "#EF4444",
+      "op": "#F472B6",
+      "punct": "#FACC15",
+      "muted": "#8B949E",
+      "comment": "#6B7280",
+      "plain": "#E5E7EB"
+    },
+    "caret": {
+      "default": "#FFFFFF",
+      "err": "#FF4D4D",
+      "fn": "#38BDF8",
+      "var": "#FBBF24",
+      "type": "#34D399",
+      "kw": "#C678DD"
+    },
+    "select_bg": "rgba(56, 189, 248, 0.16)",
+    "select_border": "rgba(56, 189, 248, 0.40)",
+    "badge_bg": "rgba(239, 68, 68, 0.18)",
+    "badge_fg": "#F87171",
+    "popup_bg": "rgba(17, 22, 31, 0.94)",
+    "popup_border": "rgba(255, 255, 255, 0.12)",
+    "popup_active": "rgba(56, 189, 248, 0.22)"
+  },
+  "type": {
+    "font": "JetBrains Mono",
+    "font_files": [
+      ["JetBrains Mono", "jetbrains-mono", 500, "normal"],
+      ["JetBrains Mono", "jetbrains-mono", 700, "normal"]
+    ],
+    "size_px": 74,
+    "line_height_px": 124,
+    "indent_chars": 2,
+    "char_advance_em": 0.6,
+    "breadcrumb_px": 28
+  },
+  "camera": {
+    "perspective": 920,
+    "target_x": 540,
+    "target_y": 1020,
+    "default_tilt": {"rx": 7, "ry": -11, "rz": -3},
+    "tilts": [
+      {"rx": 7, "ry": -11, "rz": -3},
+      {"rx": 5, "ry": -8, "rz": -2},
+      {"rx": 9, "ry": 9, "rz": 2},
+      {"rx": 6, "ry": -13, "rz": -4}
+    ]
+  },
+  "sound": {
+    "typing_sfx": "tick-1",
+    "typing_vol": 0.06,
+    "typing_min_gap": 0.12,
+    "pullback_sfx": "whoosh-1",
+    "pullback_vol": 0.18
+  }
+}

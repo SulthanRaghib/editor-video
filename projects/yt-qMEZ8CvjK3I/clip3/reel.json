@@ -1,0 +1,138 @@
+{
+  "title": "Rumus 3T Menghadapi Orang Tua",
+  "source": "assets/talk.mp4",
+  "words": "build/words.whisper.json",
+  "fps": 30,
+  "platform": "all",
+  "outro": 0,
+  "takes": [
+    {
+      "a": 1.3,
+      "b": 7.1,
+      "note": "intro 3T"
+    },
+    {
+      "a": 17.7,
+      "b": 26.3,
+      "note": "T1 Tahan"
+    },
+    {
+      "a": 52.35,
+      "b": 57.4,
+      "note": "T2 Terangkanlah"
+    },
+    {
+      "a": 66.2,
+      "b": 76.7,
+      "note": "contoh 500rb"
+    },
+    {
+      "a": 77.1,
+      "b": 88.0,
+      "note": "T3 Tawarkan"
+    },
+    {
+      "a": 102.45,
+      "b": 110.68,
+      "note": "Om Ded Tolak Tolak Tolak"
+    }
+  ],
+  "zoom": {
+    "origin": "50% 34%",
+    "snaps": [
+      [
+        1.3,
+        1.07
+      ],
+      [
+        22.08,
+        1.08
+      ],
+      [
+        52.45,
+        1.0
+      ],
+      [
+        66.2,
+        1.07
+      ],
+      [
+        78.54,
+        1.0
+      ],
+      [
+        102.45,
+        1.08
+      ],
+      [
+        109.5,
+        1.12
+      ]
+    ],
+    "pushes": [
+      {
+        "at": 68.0,
+        "z": 1.08,
+        "until": 74.5
+      }
+    ],
+    "snapSfx": false
+  },
+  "captions": {
+    "style": "hype",
+    "group": 3,
+    "size": 66,
+    "accent": "#FFCC00",
+    "accent2": "#FF4D4D",
+    "keywords": [
+      "3T",
+      "tahan",
+      "emosi",
+      "terangkanlah",
+      "500",
+      "tawarkan",
+      "alternatif",
+      "diskusi",
+      "tolak"
+    ]
+  },
+  "layout": {
+    "cardY": 990,
+    "capBottom": 430,
+    "slotY": 210
+  },
+  "mix": {
+    "roleDb": {
+      "ui": -15,
+      "whoosh": -14,
+      "impact": -10,
+      "meme": -6
+    }
+  },
+  "beats": [
+    {
+      "type": "emoji",
+      "at": 22.1,
+      "to": 25.0,
+      "name": "steam",
+      "size": 220,
+      "sfx": "pop"
+    },
+    {
+      "type": "emoji",
+      "at": 70.5,
+      "to": 74.0,
+      "name": "brain",
+      "size": 220,
+      "sfx": "pop"
+    },
+    {
+      "type": "emoji",
+      "at": 108.8,
+      "to": 110.6,
+      "name": "rofl",
+      "size": 230,
+      "sfx": "impact-2"
+    }
+  ]
+}

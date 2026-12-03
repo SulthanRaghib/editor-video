@@ -1,0 +1,47 @@
+{
+  "title": "Istilah Pelari dan Bau Keparat",
+  "source": "assets/talk.mp4",
+  "words": "build/words.whisper.json",
+  "fps": 30,
+  "platform": "all",
+  "outro": 0,
+  "takes": [
+    { "a": 1.15, "b": 44.80, "note": "clip podcast dokter tirta aloy niko" }
+  ],
+  "zoom": {
+    "origin": "50% 32%",
+    "snaps": [
+      [16.89, 1.08],
+      [21.15, 1.0],
+      [32.83, 1.07],
+      [39.49, 1.08],
+      [42.65, 1.0]
+    ],
+    "pushes": [
+      { "at": 13.5, "z": 1.08, "until": 16.8 },
+      { "at": 25.0, "z": 1.09, "until": 30.0 }
+    ],
+    "snapSfx": false
+  },
+  "captions": {
+    "style": "hype",
+    "group": 3,
+    "size": 64,
+    "accent": "#FFCC00",
+    "accent2": "#FF4D4D",
+    "keywords": ["higienis", "olahraga", "keparat", "tights", "pelari", "pendek", "bokongnya", "normal"]
+  },
+  "layout": {
+    "cardY": 990,
+    "capBottom": 430,
+    "slotY": 210
+  },
+  "mix": {
+    "roleDb": { "ui": -15, "whoosh": -14, "impact": -10, "meme": -6 }
+  },
+  "beats": [
+    { "type": "emoji", "at": 17.5, "to": 19.2, "name": "grimace", "size": 220, "sfx": "impact-2" },
+    { "type": "emoji", "at": 25.5, "to": 28.0, "name": "eyes", "size": 220, "sfx": "pop" },
+    { "type": "emoji", "at": 38.8, "to": 41.2, "name": "scream", "size": 230, "sfx": "impact-2" }
+  ]
+}

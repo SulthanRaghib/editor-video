@@ -1,0 +1,82 @@
+# =========================
+# Kredensial & Environment
+# =========================
+.env
+**/.env
+*.key
+*.pem
+
+# =========================
+# Cache, Runtime & Tools Lokal (ukuran bergiga-giga, dipulihkan saat setup)
+# =========================
+.cache/
+.python/
+.tools/
+.venvs/
+**/.venv*/
+**/__pycache__/
+**/*.py[cod]
+**/node_modules/
+**/.DS_Store
+Thumbs.db
+
+# =========================
+# Hasil Render Final & Log
+# =========================
+result/*
+!result/.gitkeep
+
+# =========================
+# File Media Berat & Build per Proyek (simpan spec.json, reel.json, words.json ringan)
+# =========================
+projects/**/*.mp4
+projects/**/*.mov
+projects/**/*.mkv
+projects/**/*.webm
+projects/**/*.avi
+projects/**/*.mp3
+projects/**/*.wav
+projects/**/*.m4a
+projects/**/*.aac
+projects/**/*.flac
+projects/**/*.png
+projects/**/*.jpg
+projects/**/*.jpeg
+projects/**/*.webp
+projects/**/*.vtt
+projects/**/*.srt
+projects/**/*.html
+projects/**/*.qa.json
+projects/**/*.broll-qa.json
+projects/**/*.log
+projects/**/.hyperframes/
+projects/**/build/
+projects/**/finals/
+projects/**/assets/
+projects/**/study/frames/
+projects/**/info.json
+projects/**/ref.info.json
+projects/**/shots_info.json
+
+# =========================
+# Aset Media Berat ghost-editor (dipulihkan via library_restore.py & setup_looks.sh)
+# =========================
+.agents/skills/ghost-editor/.git/
+.agents/skills/ghost-editor/.venv-df/
+.agents/skills/ghost-editor/library/music/*.mp3
+.agents/skills/ghost-editor/library/sfx/*.wav
+!.agents/skills/ghost-editor/library/sfx/cc0-*.wav
+.agents/skills/ghost-editor/library/memes/*/clip.webm
+.agents/skills/ghost-editor/library/memes/*/image.png
+.agents/skills/ghost-editor/library/memes/*/preview.png
+.agents/skills/ghost-editor/library/audition.html
+.agents/skills/ghost-editor/library/models/*.onnx
+.agents/skills/ghost-editor/library/models/*.task
+.agents/skills/ghost-editor/library/emoji/*
+!.agents/skills/ghost-editor/library/emoji/set.json
+.agents/skills/ghost-editor/library/luts/*
+!.agents/skills/ghost-editor/library/luts/looks.json
+.agents/skills/ghost-editor/library/me/
+.agents/skills/ghost-editor/library/vision-cache/
+.agents/skills/ghost-editor/library/toolchain/
+.agents/skills/ghost-editor/library/style-previews/

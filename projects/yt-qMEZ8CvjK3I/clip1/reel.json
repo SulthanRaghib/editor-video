@@ -1,0 +1,117 @@
+{
+  "title": "Orang Tua Minta Setengah Gaji",
+  "source": "assets/talk.mp4",
+  "words": "build/words.whisper.json",
+  "fps": 30,
+  "platform": "all",
+  "outro": 0,
+  "takes": [
+    {
+      "a": 0.0,
+      "b": 19.45,
+      "note": "hook durhaka"
+    },
+    {
+      "a": 22.3,
+      "b": 32.91,
+      "note": "wajib menafkahi"
+    },
+    {
+      "a": 33.37,
+      "b": 45.5,
+      "note": "batas dan durhaka"
+    }
+  ],
+  "zoom": {
+    "origin": "50% 34%",
+    "snaps": [
+      [
+        2.4,
+        1.08
+      ],
+      [
+        7.08,
+        1.0
+      ],
+      [
+        15.5,
+        1.08
+      ],
+      [
+        22.3,
+        1.0
+      ],
+      [
+        33.37,
+        1.08
+      ],
+      [
+        38.32,
+        1.0
+      ]
+    ],
+    "pushes": [
+      {
+        "at": 25.4,
+        "z": 1.08,
+        "until": 32.3
+      }
+    ],
+    "snapSfx": false
+  },
+  "captions": {
+    "style": "hype",
+    "group": 3,
+    "size": 66,
+    "accent": "#FFCC00",
+    "accent2": "#FF4D4D",
+    "keywords": [
+      "setengah",
+      "durhaka",
+      "wajib",
+      "fakir",
+      "sehat",
+      "nggak",
+      "anak"
+    ]
+  },
+  "layout": {
+    "cardY": 990,
+    "capBottom": 430,
+    "slotY": 210
+  },
+  "mix": {
+    "roleDb": {
+      "ui": -15,
+      "whoosh": -14,
+      "impact": -10,
+      "meme": -6
+    }
+  },
+  "beats": [
+    {
+      "type": "emoji",
+      "at": 2.3,
+      "to": 4.8,
+      "name": "scream",
+      "size": 220,
+      "sfx": "impact-2"
+    },
+    {
+      "type": "emoji",
+      "at": 15.6,
+      "to": 18.0,
+      "name": "fire",
+      "size": 220,
+      "sfx": "pop"
+    },
+    {
+      "type": "emoji",
+      "at": 33.4,
+      "to": 35.8,
+      "name": "mind-blown",
+      "size": 220,
+      "sfx": "impact-2"
+    }
+  ]
+}

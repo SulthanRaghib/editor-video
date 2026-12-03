@@ -1,0 +1,115 @@
+{
+  "title": "4 Pertanyaan Sebelum Kasih Uang",
+  "source": "assets/talk.mp4",
+  "words": "build/words.whisper.json",
+  "fps": 30,
+  "platform": "all",
+  "outro": 0,
+  "takes": [
+    {
+      "a": 1.9,
+      "b": 9.55,
+      "note": "anak baik bukan selalu iya"
+    },
+    {
+      "a": 11.7,
+      "b": 62.8,
+      "note": "boundaries dan 4 pertanyaan"
+    }
+  ],
+  "zoom": {
+    "origin": "50% 34%",
+    "snaps": [
+      [
+        11.7,
+        1.07
+      ],
+      [
+        21.68,
+        1.0
+      ],
+      [
+        34.54,
+        1.08
+      ],
+      [
+        45.22,
+        1.0
+      ],
+      [
+        52.38,
+        1.07
+      ],
+      [
+        59.04,
+        1.1
+      ]
+    ],
+    "pushes": [
+      {
+        "at": 30.7,
+        "z": 1.07,
+        "until": 34.1
+      }
+    ],
+    "snapSfx": false
+  },
+  "captions": {
+    "style": "hype",
+    "group": 3,
+    "size": 66,
+    "accent": "#FFCC00",
+    "accent2": "#FF4D4D",
+    "keywords": [
+      "selalu",
+      "batasannya",
+      "kebutuhan",
+      "keinginan",
+      "mampu",
+      "mendesak",
+      "mengganggu",
+      "takut",
+      "pinjol",
+      "utang"
+    ]
+  },
+  "layout": {
+    "cardY": 990,
+    "capBottom": 430,
+    "slotY": 210
+  },
+  "mix": {
+    "roleDb": {
+      "ui": -15,
+      "whoosh": -14,
+      "impact": -10,
+      "meme": -6
+    }
+  },
+  "beats": [
+    {
+      "type": "emoji",
+      "at": 11.8,
+      "to": 13.8,
+      "name": "thinking",
+      "size": 220,
+      "sfx": "pop"
+    },
+    {
+      "type": "emoji",
+      "at": 45.3,
+      "to": 48.8,
+      "name": "eyes",
+      "size": 220,
+      "sfx": "pop"
+    },
+    {
+      "type": "emoji",
+      "at": 58.8,
+      "to": 61.5,
+      "name": "grimace",
+      "size": 220,
+      "sfx": "impact-2"
+    }
+  ]
+}

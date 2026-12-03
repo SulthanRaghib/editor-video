@@ -1,0 +1,78 @@
+{
+  "title": "Code Lyric Demo (Bahasa Indonesia)",
+  "dur": 12.0,
+  "lang": "id",
+  "breadcrumb": ["src", "hidup.rs", "fn bertahan"],
+  "typing_sfx": true,
+  "lines": [
+    {
+      "tokens": [["fn ", "kw"], ["bertahan", "fn"], ["() -> ", "punct"], ["Tenang", "type"], [" {", "punct"]],
+      "t0": 0.1,
+      "t1": 1.6,
+      "indent": 0
+    },
+    {
+      "tokens": "luka.tidak_selamanya(menetap);",
+      "t0": 1.8,
+      "t1": 3.8,
+      "indent": 1,
+      "wavy": ["luka"]
+    },
+    {
+      "tokens": "tapi(malam_ini).terasa(berat);",
+      "t0": 4.0,
+      "t1": 6.2,
+      "indent": 1,
+      "wavy": ["berat"]
+    },
+    {
+      "tokens": "aku.memilih(untuk);",
+      "t0": 6.5,
+      "t1": 8.0,
+      "indent": 1
+    },
+    {
+      "tokens": "berjalan(\"pelan\");",
+      "t0": 9.2,
+      "t1": 10.8,
+      "indent": 2
+    },
+    {
+      "tokens": [["}", "punct"]],
+      "t0": 11.0,
+      "t1": 11.4,
+      "indent": 0
+    }
+  ],
+  "popups": [
+    {
+      "at": 7.8,
+      "to": 9.1,
+      "line_idx": 3,
+      "items": ["bangkit", "bertahan", "menyerah"],
+      "selected": 0
+    }
+  ],
+  "badges": [
+    {
+      "line_idx": 2,
+      "at": 6.2,
+      "text": "thread"
+    }
+  ],
+  "selections": [
+    {
+      "line_idx": 4,
+      "token": "\"pelan\"",
+      "at": 10.8
+    }
+  ],
+  "pullbacks": [
+    {
+      "at": 10.9,
+      "dur": 1.1,
+      "scale": 0.65,
+      "sfx": true
+    }
+  ]
+}

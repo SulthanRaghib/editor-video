@@ -1,0 +1,171 @@
+{
+  "title": "Suatu Saat Tiba - Code Lyric",
+  "dur": 36.62,
+  "lang": "id",
+  "breadcrumb": ["src", "janji.rs", "fn untukmu"],
+  "audio": "assets/audio.mp3",
+  "audio_vol": 1.0,
+  "typing_sfx": false,
+  "lines": [
+    {
+      "indent": 0,
+      "parts": [
+        ["fn ", "kw", 0.00, 0.20],
+        ["suatu_saat", "fn", 0.20, 1.05],
+        ["(", "punct", 1.05, 1.12],
+        ["tiba", "var", 1.12, 1.72],
+        [") {", "punct", 1.72, 1.94]
+      ]
+    },
+    {
+      "indent": 1,
+      "parts": [
+        ["kau", "var", 1.96, 2.86],
+        [".", "punct", 2.86, 2.92],
+        ["kan", "fn", 2.92, 3.24],
+        ["(", "punct", 3.24, 3.30],
+        ["mengerti", "type", 3.30, 4.40],
+        [");", "punct", 4.40, 4.52]
+      ]
+    },
+    {
+      "indent": 1,
+      "parts": [
+        ["kau", "var", 5.08, 5.56],
+        [".", "punct", 5.56, 5.62],
+        ["kan", "fn", 5.62, 5.88],
+        ["(", "punct", 5.88, 5.95],
+        ["pahami", "type", 5.95, 6.90],
+        [");", "punct", 6.90, 7.02]
+      ]
+    },
+    {
+      "indent": 1,
+      "parts": [
+        ["// ho... aaa... (menanti)", "comment", 10.40, 13.80]
+      ]
+    },
+    {
+      "indent": 1,
+      "parts": [
+        ["kau", "var", 15.08, 15.78],
+        [".", "punct", 15.78, 15.85],
+        ["mengajarkanku", "fn", 15.85, 17.45],
+        ["(", "punct", 17.45, 17.60]
+      ]
+    },
+    {
+      "indent": 2,
+      "parts": [
+        ["mengenal", "fn", 17.62, 19.25],
+        ["(", "punct", 19.25, 19.32],
+        ["Cinta", "type", 19.32, 19.95],
+        ["));", "punct", 19.95, 20.08]
+      ]
+    },
+    {
+      "indent": 1,
+      "parts": [
+        ["menguatkan", "fn", 21.02, 22.38],
+        ["(", "punct", 22.38, 22.44],
+        ["aku", "var", 22.44, 22.86],
+        [")", "punct", 22.86, 22.94]
+      ]
+    },
+    {
+      "indent": 2,
+      "parts": [
+        [".", "punct", 22.94, 23.02],
+        ["terus", "fn", 23.02, 23.80],
+        ["(", "punct", 23.80, 23.86],
+        ["melangkah", "type", 23.86, 25.30],
+        [");", "punct", 25.30, 25.42]
+      ]
+    },
+    {
+      "indent": 1,
+      "wavy": ["tersakiti"],
+      "parts": [
+        ["!", "op", 25.44, 25.60],
+        ["ingin", "fn", 25.60, 26.70],
+        ["(", "punct", 26.70, 26.76],
+        ["kau", "var", 26.76, 26.94],
+        [").", "punct", 26.94, 27.04],
+        ["tersakiti", "err", 27.04, 27.98],
+        [";", "punct", 27.98, 28.08]
+      ]
+    },
+    {
+      "indent": 1,
+      "parts": [
+        ["coba", "fn", 28.10, 28.80],
+        [".", "punct", 28.80, 28.85],
+        ["tuk", "fn", 28.85, 29.10],
+        ["(", "punct", 29.10, 29.18],
+        ["slalu_ada", "var", 29.18, 30.22],
+        [");", "punct", 30.22, 30.34]
+      ]
+    },
+    {
+      "indent": 1,
+      "parts": [
+        ["tetap", "kw", 31.44, 32.18],
+        ["(", "punct", 32.18, 32.25],
+        ["bertahan", "type", 32.25, 33.24],
+        [");", "punct", 33.24, 33.34]
+      ]
+    },
+    {
+      "indent": 1,
+      "parts": [
+        ["trus", "var", 33.34, 34.48],
+        [".", "punct", 34.48, 34.56],
+        ["menjagamu", "fn", 34.56, 35.62],
+        ["();", "punct", 35.62, 35.75]
+      ]
+    },
+    {
+      "indent": 0,
+      "parts": [
+        ["}", "punct", 35.75, 35.95]
+      ]
+    }
+  ],
+  "popups": [
+    {
+      "at": 30.35,
+      "to": 31.40,
+      "line_idx": 9,
+      "items": ["bertahan", "menjaga", "percaya"],
+      "selected": 0
+    }
+  ],
+  "badges": [
+    {
+      "line_idx": 8,
+      "at": 28.05,
+      "text": "guard"
+    }
+  ],
+  "selections": [
+    {
+      "line_idx": 5,
+      "token": "Cinta",
+      "at": 20.08
+    }
+  ],
+  "pullbacks": [
+    {
+      "at": 7.40,
+      "dur": 2.80,
+      "scale": 0.72,
+      "sfx": true
+    },
+    {
+      "at": 35.85,
+      "dur": 0.80,
+      "scale": 0.56,
+      "sfx": false
+    }
+  ]
+}

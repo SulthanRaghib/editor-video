@@ -1,0 +1,23 @@
+{
+  "_about": "Code Lyric: 3D-tilted dark IDE kinetic typography (JetBrains Mono, glowing caret, active-line glass reflection, IntelliSense popups). Best for faceless coding tips, song lyrics, quotes, and voiceover stories rendered as code; build with recipes/code-lyric/codelyric.py.",
+  "_recipe": "recipes/code-lyric",
+  "brand": {
+    "accent": "#38BDF8",
+    "accentDark": "#0284C7",
+    "ink": "#E5E7EB",
+    "capSize": 74,
+    "font": "JetBrains Mono",
+    "codeBg": "#06080C"
+  },
+  "captions": {
+    "style": "neo-minimal",
+    "group": 3,
+    "y": 1180
+  },
+  "sfxProfile": "restrained",
+  "music": {
+    "id": "auto",
+    "db": -18
+  },
+  "look": {}
+}
